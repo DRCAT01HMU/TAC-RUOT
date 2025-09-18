@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bách Khoa Toàn Thư Về Tắc Ruột</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .table-header {
+            background-color: #0f766e; /* teal-700 */
+            color: white;
+        }
+        .nav-link.active {
+            background-color: #0f766e;
+            color: white;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .content-card {
+            scroll-margin-top: 80px;
+        }
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .table-responsive table {
+            width: 100%;
+        }
+        .highlight {
+            font-semibold: text-teal-800;
+        }
+        /* Style for mobile nav toggle */
+        #menu-button {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #side-nav {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100%;
+                z-index: 40;
+                padding-top: 4rem;
+            }
+            #side-nav.open {
+                transform: translateX(0);
+            }
+            #menu-button {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header and Mobile Nav Toggle -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-30 w-full px-4 lg:hidden">
+        <div class="flex items-center justify-between h-16">
+            <h1 class="text-xl font-bold text-teal-700">Tắc Ruột A-Z</h1>
+            <button id="menu-button" class="p-2 rounded-md text-slate-600 hover:bg-slate-200 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- Side Navigation -->
+        <aside id="side-nav" class="w-64 bg-white shadow-lg h-screen sticky top-0 lg:translate-x-0 flex-shrink-0">
+            <div class="p-6">
+                <h2 class="text-2xl font-bold text-teal-700 mb-6">Tắc Ruột A-Z</h2>
+                <nav id="nav-menu" class="space-y-2">
+                    <a href="#dai-cuong" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        Đại cương & Phân loại
+                    </a>
+                    <a href="#nguyen-nhan" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m10 10.5 2 2 2-2"/><path d="m12 12.5-2-2"/></svg>
+                        Nguyên nhân
+                    </a>
+                    <a href="#sinh-ly-benh" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 18a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 12a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        Sinh lý bệnh
+                    </a>
+                    <a href="#chan-doan" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        Chẩn đoán
+                    </a>
+                    <a href="#chan-doan-phan-biet" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Chẩn đoán phân biệt
+                    </a>
+                    <a href="#bien-chung" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        Tiến triển & Biến chứng
+                    </a>
+                    <a href="#dieu-tri" class="nav-link flex items-center p-2 rounded-lg text-slate-600 font-medium hover:bg-teal-50 hover:text-teal-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
+                        Nguyên tắc Điều trị
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-10">
+            <div class="space-y-8">
+
+                <!-- Section: Đại cương & Phân loại -->
+                <section id="dai-cuong" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">I. Đại cương & Phân loại</h2>
+                        <div class="table-responsive">
+                            <table class="min-w-full divide-y divide-slate-200">
+                                <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Hạng mục</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Nội dung chi tiết</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 whitespace-nowrap font-semibold text-teal-800">Định nghĩa</td>
+                                        <td class="px-6 py-4">Tắc ruột là một <span class="font-semibold text-teal-800">hội chứng</span> đặc trưng bởi sự <span class="font-semibold text-teal-800">ngừng trệ hoàn toàn hoặc không hoàn toàn</span> sự lưu thông của hơi, dịch và các chất có trong lòng ruột, tính từ góc Treitz đến hậu môn. Đây là một cấp cứu ngoại khoa rất thường gặp.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 whitespace-nowrap font-semibold text-teal-800">Phân loại theo Cơ chế</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Tắc ruột cơ học:</span> Có cản trở vật lý nhưng nhu động ruột vẫn còn.
+                                                    <ul class="list-disc pl-5 mt-1">
+                                                        <li><span class="font-semibold">Do bít tắc (Simple):</span> Chỉ lòng ruột bị tắc.</li>
+                                                        <li><span class="font-semibold">Do thắt nghẹt (Strangulated):</span> Lòng ruột tắc KÈM mạch máu mạc treo bị chèn ép, gây thiếu máu ruột.</li>
+                                                    </ul>
+                                                </li>
+                                                <li><span class="font-semibold text-teal-800">Tắc ruột cơ năng (Ileus):</span> Do ngừng nhu động ruột mà không có cản trở cơ học.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 whitespace-nowrap font-semibold text-teal-800">Phân loại theo Vị trí</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-1">
+                                                <li><span class="font-semibold text-teal-800">Tắc ruột cao:</span> Tắc ở ruột non (hỗng tràng, hồi tràng).</li>
+                                                <li><span class="font-semibold text-teal-800">Tắc ruột thấp:</span> Tắc ở đại tràng.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Nguyên nhân -->
+                <section id="nguyen-nhan" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">II. Nguyên nhân</h2>
+                        <div class="table-responsive">
+                            <table class="min-w-full divide-y divide-slate-200">
+                               <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Phân loại</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Các nguyên nhân cụ thể</th>
+                                    </tr>
+                                </thead>
+                                 <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Tắc ruột cơ học<br>(Do BÍT TẮC)</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Trong lòng ruột:</span> Búi giun đũa, bã thức ăn (bezoar), sỏi mật lạc chỗ (gallstone ileus), khối phân.</li>
+                                                <li><span class="font-semibold text-teal-800">Tại thành ruột:</span> U ác tính (ung thư đại tràng), u lành, hẹp do viêm (Crohn, lao ruột), hẹp sau xạ trị, lồng ruột.</li>
+                                                <li><span class="font-semibold text-teal-800">Ngoài thành ruột:</span> <span class="bg-yellow-100 text-yellow-800 font-bold px-2 py-1 rounded">Dính ruột sau mổ (phổ biến nhất)</span>, khối u bên ngoài chèn ép.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Tắc ruột cơ học<br>(Do THẮT NGHẸT)</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Dây chằng/Dải dính</span> siết vào quai ruột và mạc treo.</li>
+                                                <li><span class="font-semibold text-teal-800">Thoát vị nghẹt:</span> Thoát vị thành bụng (bẹn, đùi, rốn) hoặc thoát vị nội.</li>
+                                                <li><span class="font-semibold text-teal-800">Xoắn ruột (Volvulus):</span> Xoắn đại tràng sigma (thường gặp nhất), xoắn manh tràng, xoắn ruột non.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Tắc ruột cơ năng<br>(LIỆT RUỘT)</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Phản xạ sau tổn thương:</span> Viêm phúc mạc, viêm tụy cấp, chấn thương, tụ máu sau phúc mạc.</li>
+                                                <li><span class="font-semibold text-teal-800">Rối loạn chuyển hóa:</span> Hạ kali máu.</li>
+                                                <li><span class="font-semibold text-teal-800">Do thuốc:</span> Opioids, thuốc kháng cholinergic.</li>
+                                                 <li><span class="font-semibold text-teal-800">Hội chứng Ogilvie:</span> Giả tắc đại tràng cấp tính.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section: Sinh lý bệnh -->
+                <section id="sinh-ly-benh" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">III. Sinh lý bệnh</h2>
+                        <div class="table-responsive">
+                             <table class="min-w-full divide-y divide-slate-200">
+                               <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Hạng mục</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Mô tả</th>
+                                    </tr>
+                                </thead>
+                                 <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Tại chỗ<br>(Trên chỗ tắc)</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-decimal pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Ứ đọng hơi và dịch:</span> Gây giãn ruột.</li>
+                                                <li><span class="font-semibold text-teal-800">Tăng áp lực lòng ruột:</span> Gây ứ trệ tuần hoàn, phù nề thành ruột.</li>
+                                                <li><span class="font-semibold text-teal-800">Vòng xoắn bệnh lý:</span> Giảm hấp thu, tăng tiết dịch làm ruột càng giãn.</li>
+                                                <li><span class="font-semibold text-teal-800">Chuyển vị vi khuẩn:</span> Vi khuẩn và độc tố xuyên qua thành ruột bị tổn thương vào máu.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                     <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Tại quai ruột nghẹt</td>
+                                        <td class="px-6 py-4">
+                                            Mạch máu mạc treo bị siết chặt → Tắc cả động mạch và tĩnh mạch → <span class="font-semibold text-red-600">Thiếu máu, hoại tử, và thủng ruột</span> diễn ra nhanh chóng.
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Toàn thân</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Mất nước & Rối loạn điện giải:</span> Gây cô đặc máu, giảm thể tích tuần hoàn → <span class="font-semibold text-red-600">Sốc giảm thể tích</span>.</li>
+                                                <li><span class="font-semibold text-teal-800">Nhiễm trùng - Nhiễm độc:</span> Do chuyển vị vi khuẩn và hoại tử ruột → <span class="font-semibold text-red-600">Sốc nhiễm trùng</span>.</li>
+                                                <li><span class="font-semibold text-teal-800">Rối loạn kiềm-toan:</span> Thường là <span class="font-semibold">kiềm chuyển hóa</span> (do nôn mất HCl), giai đoạn muộn có thể là <span class="font-semibold">toan chuyển hóa</span> (do thiếu máu mô).</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Chẩn đoán -->
+                <section id="chan-doan" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                     <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                   <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">IV. Chẩn đoán</h2>
+                        <div class="table-responsive">
+                             <table class="min-w-full divide-y divide-slate-200">
+                               <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Phương pháp</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Các dấu hiệu chính</th>
+                                    </tr>
+                                </thead>
+                                 <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Lâm sàng<br>(Hỏi bệnh & Khám)</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Tam chứng kinh điển:</span> Đau bụng quặn từng cơn, Nôn, Bí trung đại tiện.</li>
+                                                <li><span class="font-semibold text-teal-800">Khám thực thể:</span>
+                                                    <ul class="list-disc pl-5 mt-1">
+                                                        <li>Bụng chướng (đều hoặc lệch).</li>
+                                                        <li><span class="font-semibold">Dấu hiệu rắn bò, quai ruột nổi:</span> Đặc trưng cho tắc cơ học.</li>
+                                                        <li>Nghe nhu động ruột tăng cao (giai đoạn đầu), hoặc mất (giai đoạn muộn, liệt ruột).</li>
+                                                        <li>Phản ứng thành bụng/cảm ứng phúc mạc: Dấu hiệu của nghẹt ruột, hoại tử.</li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">X-quang bụng không chuẩn bị</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li><span class="font-semibold text-teal-800">Hình ảnh mức nước - hơi</span>.</li>
+                                                <li><span class="font-semibold text-teal-800">Tắc ruột non:</span> Nhiều mức, trung tâm, chân rộng vòm thấp.</li>
+                                                <li><span class="font-semibold text-teal-800">Tắc đại tràng:</span> Ít mức, ngoại vi, chân hẹp vòm cao.</li>
+                                                <li><span class="font-semibold text-teal-800">Xoắn đại tràng sigma:</span> Hình ảnh "hạt cà phê" (coffee bean sign).</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 align-top font-semibold text-teal-800">Chụp Cắt lớp Vi tính (CT scan)</td>
+                                        <td class="px-6 py-4">
+                                            <p class="font-bold mb-2">Tiêu chuẩn vàng:</p>
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li>Xác định chính xác vị trí tắc qua <span class="font-semibold text-teal-800">"điểm chuyển tiếp" (transition point)</span>.</li>
+                                                <li>Xác định nguyên nhân (dính, u, thoát vị...).</li>
+                                                <li>Phát hiện các dấu hiệu của <span class="font-semibold text-red-600">nghẹt ruột</span> (quan trọng nhất).</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                   </div>
+                </section>
+                 <!-- Other Sections go here, following the same pattern -->
+
+                <!-- Section: Chẩn đoán phân biệt -->
+                <section id="chan-doan-phan-biet" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                     <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">V. Chẩn đoán phân biệt</h2>
+                        <div class="table-responsive">
+                             <table class="min-w-full divide-y divide-slate-200">
+                               <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Cần phân biệt với</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Đặc điểm nhận dạng</th>
+                                    </tr>
+                                </thead>
+                                 <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Viêm tụy cấp</td>
+                                        <td class="px-6 py-4">Đau thượng vị dữ dội, liên tục, lan ra sau lưng. Amylase/Lipase máu tăng cao.</td>
+                                    </tr>
+                                     <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Viêm phúc mạc</td>
+                                        <td class="px-6 py-4">Sốt cao, dấu hiệu nhiễm trùng rõ. Bụng co cứng, mất nhu động ruột.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Nhồi máu mạc treo</td>
+                                        <td class="px-6 py-4">Đau bụng dữ dội, không tương xứng với khám lâm sàng. Thường trên bệnh nhân có bệnh tim mạch.</td>
+                                    </tr>
+                                     <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Cơn đau quặn thận</td>
+                                        <td class="px-6 py-4">Đau từ thắt lưng lan xuống bẹn. Có thể có tiểu máu.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Section: Tiến triển & Biến chứng -->
+                 <section id="bien-chung" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                     <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">VI. Tiến triển & Biến chứng</h2>
+                        <div class="table-responsive">
+                             <table class="min-w-full divide-y divide-slate-200">
+                               <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Hạng mục</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Mô tả</th>
+                                    </tr>
+                                </thead>
+                                 <tbody class="bg-transparent divide-y divide-slate-200">
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Tiên lượng</td>
+                                        <td class="px-6 py-4">Phụ thuộc vào: <span class="font-semibold text-teal-800">Cơ chế</span> (thắt nghẹt nặng hơn), <span class="font-semibold text-teal-800">Vị trí</span> (tắc cao gây rối loạn toàn thân nhanh hơn), và <span class="font-semibold text-teal-800">Thời gian can thiệp</span> (can thiệp sớm tiên lượng tốt).</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="px-6 py-4 font-semibold text-teal-800">Biến chứng</td>
+                                        <td class="px-6 py-4">
+                                            <ul class="list-disc pl-5 space-y-2">
+                                                <li class="font-bold text-red-600">Hoại tử ruột và thủng ruột → Viêm phúc mạc.</li>
+                                                <li>Sốc (Giảm thể tích và/hoặc Nhiễm trùng).</li>
+                                                <li>Suy đa tạng (đặc biệt suy thận cấp).</li>
+                                                <li>Vỡ manh tràng (khi đường kính > 9-10 cm trong tắc đại tràng).</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Nguyên tắc Điều trị -->
+                <section id="dieu-tri" class="content-card bg-white p-6 rounded-xl shadow-md relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-8xl md:text-9xl font-black text-slate-200 opacity-60 select-none -rotate-30">TEAMDRCAT</span>
+                    </div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-2 border-teal-500 pb-2">VII. Nguyên tắc Điều trị</h2>
+                         <div class="space-y-6">
+                            <!-- Initial Management -->
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-3">1. Điều trị Nội khoa & Hồi sức ban đầu</h3>
+                                <div class="bg-teal-50 border-l-4 border-teal-500 text-teal-800 p-4 rounded-r-lg">
+                                    <p class="font-bold mb-2">Bắt buộc cho mọi trường hợp, thực hiện song song với việc chẩn đoán và chuẩn bị mổ.</p>
+                                    <ul class="list-decimal pl-5 space-y-2">
+                                        <li><span class="font-semibold">Nhịn ăn uống (NPO).</span></li>
+                                        <li><span class="font-semibold">Đặt sonde dạ dày:</span> Hút dịch và hơi để giải áp, giảm chướng, tránh hít sặc.</li>
+                                        <li><span class="font-semibold">Bồi phụ nước và điện giải:</span> Bù dịch tích cực qua đường tĩnh mạch lớn để chống sốc.</li>
+                                        <li><span class="font-semibold">Kháng sinh phổ rộng:</span> Chỉ định khi có dấu hiệu nghẹt ruột, viêm phúc mạc hoặc khi có quyết định phẫu thuật.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <!-- Surgical Principles -->
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-3">2. Nguyên tắc Phẫu thuật chung</h3>
+                                 <div class="table-responsive">
+                                    <table class="min-w-full divide-y divide-slate-200 border">
+                                       <thead class="table-header">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/4">Hạng mục</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-3/4">Mô tả</th>
+                                            </tr>
+                                        </thead>
+                                         <tbody class="bg-transparent divide-y divide-slate-200">
+                                            <tr class="hover:bg-slate-50/70"><td class="px-6 py-4 font-semibold text-teal-800">Mục tiêu</td><td class="px-6 py-4">Giải quyết nguyên nhân, tái lập lưu thông, và xử lý các biến chứng (đặc biệt là hoại tử ruột).</td></tr>
+                                            <tr class="hover:bg-slate-50/70"><td class="px-6 py-4 font-semibold text-teal-800">Đường mổ</td><td class="px-6 py-4">Thường là đường trắng giữa để thăm dò toàn diện. Phẫu thuật nội soi được chỉ định trong các trường hợp chọn lọc.</td></tr>
+                                            <tr class="hover:bg-slate-50/70"><td class="px-6 py-4 font-semibold text-teal-800">Đánh giá ruột</td><td class="px-6 py-4">Kiểm tra sức sống của ruột dựa vào <span class="font-semibold">màu sắc, nhu động, và mạch đập của mạc treo</span> để quyết định bảo tồn hay cắt bỏ.</td></tr>
+                                            <tr class="hover:bg-slate-50/70"><td class="px-6 py-4 font-semibold text-teal-800">Tái lập lưu thông</td><td class="px-6 py-4">Nối ruột ngay (nếu an toàn) hoặc làm hậu môn nhân tạo (nếu có viêm phúc mạc, sốc).</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Treatment by Cause -->
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-3">3. Xử trí Phẫu thuật theo Nguyên nhân cụ thể</h3>
+                                <div class="table-responsive">
+                                    <table class="min-w-full divide-y divide-slate-200 border">
+                                       <thead class="table-header">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Nguyên nhân</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Phương pháp phẫu thuật</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider">Lưu ý quan trọng</th>
+                                            </tr>
+                                        </thead>
+                                         <tbody class="bg-transparent divide-y divide-slate-200">
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Dính ruột / Dây chằng</td>
+                                                <td class="px-6 py-4">Gỡ dính (Adhesiolysis) / Cắt dây chằng.</td>
+                                                <td class="px-6 py-4">Phẫu tích nhẹ nhàng. Cân nhắc dùng hàng rào chống dính.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Xoắn ruột</td>
+                                                <td class="px-6 py-4">Tháo xoắn. Nếu ruột hoại tử → Cắt đoạn ruột.</td>
+                                                <td class="px-6 py-4">Đánh giá kỹ sức sống ruột. Xoắn đại tràng sigma có thể tháo qua nội soi trước.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Thoát vị nghẹt</td>
+                                                <td class="px-6 py-4">Giải phóng tạng, cắt ruột nếu hoại tử, phục hồi thành bụng.</td>
+                                                <td class="px-6 py-4"><span class="font-semibold text-red-600">Mổ cấp cứu khẩn cấp.</span> Không đẩy tạng hoại tử vào bụng.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Lồng ruột</td>
+                                                <td class="px-6 py-4">Trẻ em: ưu tiên tháo bằng hơi/dịch. Phẫu thuật nếu thất bại. <br>Người lớn: thường do u → Cắt đoạn ruột.</td>
+                                                <td class="px-6 py-4">Người lớn thường có nguyên nhân thực thể cần được cắt bỏ.</td>
+                                            </tr>
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Ung thư đại tràng</td>
+                                                <td class="px-6 py-4">Đại tràng phải: Cắt đại tràng phải, nối ngay. <br>Đại tràng trái: Phẫu thuật Hartmann hoặc đặt stent làm cầu nối.</td>
+                                                <td class="px-6 py-4">Lựa chọn phẫu thuật phụ thuộc vị trí u và tình trạng bệnh nhân.</td>
+                                            </tr>
+                                             <tr class="hover:bg-slate-50/70">
+                                                <td class="px-6 py-4 font-semibold text-teal-800">Tắc do giun/bã thức ăn</td>
+                                                <td class="px-6 py-4">Ưu tiên "vắt" (milking) khối tắc xuống đại tràng. Nếu thất bại → Mở ruột lấy khối tắc (Enterotomy).</td>
+                                                <td class="px-6 py-4">Tránh mở lòng ruột nếu có thể để giảm nguy cơ nhiễm trùng.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <footer class="text-center mt-10 p-4">
+                <p class="text-sm text-slate-600 font-bold">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</p>
+            </footer>
+        </main>
+    </div>
+    
+    <!-- Scroll-to-top Button -->
+    <button id="to-top-button" class="fixed bottom-5 right-5 p-3 rounded-full bg-teal-600 text-white shadow-lg hover:bg-teal-700 focus:outline-none transition-opacity duration-300 opacity-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </button>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.content-card');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navMenu = document.getElementById('nav-menu');
+            const menuButton = document.getElementById('menu-button');
+            const sideNav = document.getElementById('side-nav');
+            const toTopButton = document.getElementById('to-top-button');
+
+            // --- Mobile navigation toggle ---
+            menuButton.addEventListener('click', () => {
+                sideNav.classList.toggle('open');
+            });
+            
+            // Close nav when a link is clicked on mobile
+            navMenu.addEventListener('click', (e) => {
+                 if (e.target.closest('a')) {
+                    sideNav.classList.remove('open');
+                 }
+            });
+
+            // --- Scroll-to-top button visibility ---
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    toTopButton.classList.remove('opacity-0');
+                } else {
+                    toTopButton.classList.add('opacity-0');
+                }
+            });
+            
+            toTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+
+            // --- Active link highlighting on scroll ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-30% 0px -70% 0px' });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
+
